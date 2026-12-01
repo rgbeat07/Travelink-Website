@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             ContactSeeder::class,
             HeroSeeder::class,
             TeamSeeder::class,
+            UserSeeder::class,
         ]);
     }
 }

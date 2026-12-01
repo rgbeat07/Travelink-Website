@@ -35,6 +35,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return view('admin.auth.login');
+        return redirect()->route('login');
     }
 }

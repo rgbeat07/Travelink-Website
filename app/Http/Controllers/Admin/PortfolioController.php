@@ -12,7 +12,7 @@ class PortfolioController extends Controller
      */
     public function index()
     {
-        //
+        
     }
 
     /**

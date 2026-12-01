@@ -1,5 +1,6 @@
 <div>
-    <form action="" method="post">
+    <form action="{{ route('admin.login.submit') }}" method="post">
+        @csrf
         <div>
             <img src="" alt="">
         </div>
@@ -10,6 +11,10 @@
 
             <label for="password">Password</label>
             <input type="password" placeholder="Enter Password" name="password" required>
+
+            @error('username')
+                <p>{{ $message }}</p>
+            @enderror
 
             <button type="submit">Login</button>
         </div>
