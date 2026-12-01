@@ -18,6 +18,9 @@ Route::middleware('guest')->prefix('admin-login')->group(function(){
 });
 
 Route::middleware('auth')->prefix('admin-panel')->name('admin.')->group(function(){
+    Route::get('/', function(){
+        return redirect()->route('admin.portfolio.index');
+    });
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::resource('souvenir', SouvenirController::class)->except(['show']);
     Route::resource('portfolio', PortfolioController::class)->except(['show']);

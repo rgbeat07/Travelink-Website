@@ -12,7 +12,7 @@
 <body class="@yield('body-class')">
 
     <div class="admin-wrapper">
-        @include('components.admin-sidebar')
+        @include('components.admin-sidepanel')
 
         <main class="admin-main">
             @yield('content')

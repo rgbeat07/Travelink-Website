@@ -4,4 +4,6 @@
 
 @section('content')
 
-ini halaman portfolio
+<h1>Ini halaman Portfolio</h1>
+
+@endsection

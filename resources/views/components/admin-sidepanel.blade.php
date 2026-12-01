@@ -18,7 +18,7 @@
 
     <div class="sidebar-footer">
         <a href="{{ route('home') }}" target="_blank">Lihat Website</a>
-        <form action="{{ route('logout') }}" method="POST">
+        <form action="{{ route('admin.logout') }}" method="POST">
             @csrf
             <button type="submit">Logout</button>
         </form>
