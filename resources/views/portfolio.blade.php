@@ -15,16 +15,16 @@
 
             <div class="filters">
                 <button class="filter-btn active" data-filter="all">Semua</button>
-                <button class="filter-btn" data-filter="domestik">Domestik</button>
-                <button class="filter-btn" data-filter="internasional">Internasional</button>
+                @foreach($portfolioCategories as $category)
+                    <button class="filter-btn" data-filter="{{ Str::slug($category->name) }}">{{ $category->name }}</button>
+                @endforeach
             </div>
 
             <div class="catalog-grid" id="portfolio-grid">
                 @foreach($portfolios as $index => $item)
                     @php
-                        $regionSlug = strtolower($item->category);
-                        $filterTags = $regionSlug;
-                        $label = $item->category;
+                        $label = $item->portfolioCategory->name;
+                        $filterTags = Str::slug($label);
 
                         $videoUrl = $item->video_url;
                         $videoPath = rtrim(Str::before($videoUrl, '?'), '/');
@@ -114,7 +114,7 @@
                     card.style.display = 'flex';
                 } else {
                     const tags = card.getAttribute('data-filter-tags') || '';
-                    if (tags.includes(filter)) {
+                    if (tags === filter) {
                         card.style.display = 'flex';
                     } else {
                         card.style.display = 'none';

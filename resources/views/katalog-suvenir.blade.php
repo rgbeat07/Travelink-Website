@@ -15,14 +15,15 @@
 
             <div class="filters">
                 <button class="filter-btn active" data-filter="all">Semua Produk</button>
-                <button class="filter-btn" data-filter="gift">Gift</button>
-                <button class="filter-btn" data-filter="tas">Tas</button>
+                @foreach($souvenirCategories as $category)
+                    <button class="filter-btn" data-filter="{{ Str::slug($category->name) }}">{{ $category->name }}</button>
+                @endforeach
             </div>
 
             <div class="catalog-grid" id="souvenir-grid">
                 @foreach($souvenirs as $index => $item)
                     @php
-                        $catName = $item->category;
+                        $catName = $item->souvenirCategory->name;
                         $filterTags = Str::slug($catName);
 
                         $specsList = [];
@@ -122,7 +123,7 @@
                     card.style.display = 'flex';
                 } else {
                     const tags = card.getAttribute('data-filter-tags') || '';
-                    if (tags.includes(filter)) {
+                    if (tags === filter) {
                         card.style.display = 'flex';
                     } else {
                         card.style.display = 'none';
