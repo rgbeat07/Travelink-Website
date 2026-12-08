@@ -5,12 +5,12 @@
 
     <ul class="sidebar-menu">
         <li>
-            <a href="{{ route('admin.souvenir.index') }}">
+            <a href="{{ route('admin.souvenir.index') }}" class="{{ request()->routeIs('admin.souvenir.*') ? 'active' : '' }}">
                 Katalog Suvenir
             </a>
         </li>
         <li>
-            <a href="{{ route('admin.portfolio.index') }}">
+            <a href="{{ route('admin.portfolio.index') }}" class="{{ request()->routeIs('admin.portfolio.*') ? 'active' : '' }}">
                 Portfolio
             </a>
         </li>
