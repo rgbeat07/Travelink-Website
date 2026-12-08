@@ -12,13 +12,13 @@ Route::get('/portfolio', [PageController::class, 'portfolio'])->name('portfolio'
 
 Route::get('/katalog-suvenir', [PageController::class, 'katalogSuvenir'])->name('katalog-suvenir');
 
-Route::middleware('guest')->prefix('admin-login')->group(function(){
+Route::middleware('guest')->prefix('admin-login')->group(function () {
     Route::get('/', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/', [AuthController::class, 'login'])->middleware('throttle:3,1')->name('admin.login.submit');
 });
 
-Route::middleware('auth')->prefix('admin-panel')->name('admin.')->group(function(){
-    Route::get('/', function(){
+Route::middleware('auth')->prefix('admin-panel')->name('admin.')->group(function () {
+    Route::get('/', function () {
         return redirect()->route('admin.portfolio.index');
     });
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
