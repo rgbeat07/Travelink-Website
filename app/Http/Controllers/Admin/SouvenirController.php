@@ -12,7 +12,7 @@ class SouvenirController extends Controller
      */
     public function index()
     {
-        //
+        return view('admin.souvenir.index');
     }
 
     /**
