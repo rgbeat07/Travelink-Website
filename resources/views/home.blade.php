@@ -80,8 +80,15 @@
             </div>
             <div class="teaser-grid">
                 @foreach($featuredPortfolios as $x)
+                    @php
+                        if (Str::startsWith($x->thumbnail_url, ['http', '/'])) {
+                            $thumbnailSrc = $x->thumbnail_url;
+                        } else {
+                            $thumbnailSrc = asset('storage/' . $x->thumbnail_url);
+                        }
+                    @endphp
                     <a href="{{ route('portfolio') }}">
-                        <img src="{{ $x->thumbnail_url }}" alt="{{ $x->title }}">
+                        <img src="{{ $thumbnailSrc }}" alt="{{ $x->title }}">
                         <span><b>▶</b>{{ $x->title }}<small>{{ $x->location }}</small></span>
                     </a>
                 @endforeach

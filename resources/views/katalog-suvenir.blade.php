@@ -26,6 +26,12 @@
                         $catName = $item->souvenirCategory->name;
                         $filterTags = Str::slug($catName);
 
+                        if (Str::startsWith($item->main_photo_url, ['http', '/'])) {
+                            $photoSrc = $item->main_photo_url;
+                        } else {
+                            $photoSrc = asset('storage/' . $item->main_photo_url);
+                        }
+
                         $specsList = [];
                         if (!empty($item->specification)) {
                             $lines = explode("\n", str_replace(["\r", "•", "-"], "", $item->specification));
@@ -46,13 +52,13 @@
                             'label' => $catName,
                             'moq' => (int) ($item->moq),
                             'description' => $item->description,
-                            'image' => $item->main_photo_url,
+                            'image' => $photoSrc,
                             'specs' => $specsList
                         ]);
                     @endphp
                     <article class="catalog-card" data-filter-tags="{{ $filterTags }}">
                         <div class="card-image">
-                            <img src="{{ $item->main_photo_url }}" alt="{{ $item->title }}">
+                            <img src="{{ $photoSrc }}" alt="{{ $item->title }}">
                             <span>MOQ: {{ $item->moq}} Pcs</span>
                         </div>
                         <div class="card-copy">
