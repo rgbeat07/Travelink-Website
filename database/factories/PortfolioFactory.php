@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Portfolio;
+use App\Models\PortfolioCategory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,7 +19,7 @@ class PortfolioFactory extends Factory
     public function definition(): array
     {
         return [
-            'category' => fake()->randomElement(['Domestik', 'Internasional']),
+            'portfolio_category_id' => PortfolioCategory::factory(),
             'title' => 'Gathering & Outing '.fake()->company(),
             'video_url' => fake()->randomElement(['https://www.youtube.com/watch?v=LXb3EKWsInQ', 'https://www.instagram.com/reel/DSsEOCBk6a4/']),
             'thumbnail_url' => 'https://picsum.photos/800/600?random='.rand(1, 100),

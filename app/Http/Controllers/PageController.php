@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Contact;
 use App\Models\Hero;
 use App\Models\Portfolio;
+use App\Models\PortfolioCategory;
 use App\Models\SouvenirCatalog;
+use App\Models\SouvenirCategory;
 use App\Models\Team;
 use Illuminate\Contracts\View\View;
 
@@ -30,17 +32,19 @@ class PageController extends Controller
 
     public function portfolio(): View
     {
-        $portfolios = Portfolio::all();
+        $portfolios = Portfolio::with('portfolioCategory')->get();
+        $portfolioCategories = PortfolioCategory::all();
         $contact = Contact::first();
 
-        return view('portfolio', compact('portfolios', 'contact'));
+        return view('portfolio', compact('portfolios', 'portfolioCategories', 'contact'));
     }
 
     public function katalogSuvenir(): View
     {
-        $souvenirs = SouvenirCatalog::all();
+        $souvenirs = SouvenirCatalog::with('souvenirCategory')->get();
+        $souvenirCategories = SouvenirCategory::all();
         $contact = Contact::first();
 
-        return view('katalog-suvenir', compact('souvenirs', 'contact'));
+        return view('katalog-suvenir', compact('souvenirs', 'souvenirCategories', 'contact'));
     }
 }

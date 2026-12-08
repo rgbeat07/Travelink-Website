@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\SouvenirCatalog;
+use App\Models\SouvenirCategory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,7 +19,7 @@ class SouvenirCatalogFactory extends Factory
     public function definition(): array
     {
         return [
-            'category' => fake()->randomElement(['Tumbler', 'Plakat']),
+            'souvenir_category_id' => SouvenirCategory::factory(),
             'title' => 'Custom'.fake()->words(2, true),
             'main_photo_url' => 'https://picsum.photos/600/600?random='.rand(101, 200),
             'moq' => 10,
