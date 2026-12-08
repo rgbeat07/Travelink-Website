@@ -4,6 +4,6 @@
 
 @section('content')
 
-<h1>Ini halaman Portfolio</h1>
+<h1>Daftar portofolio</h1>
 
 @endsection
