@@ -14,7 +14,7 @@ Route::get('/katalog-suvenir', [PageController::class, 'katalogSuvenir'])->name(
 
 Route::middleware('guest')->prefix('admin-login')->group(function () {
     Route::get('/', [AuthController::class, 'showLoginForm'])->name('login');
-    Route::post('/', [AuthController::class, 'login'])->middleware('throttle:3,1')->name('admin.login.submit');
+    Route::post('/', [AuthController::class, 'login'])->middleware('throttle:admin-login')->name('admin.login.submit');
 });
 
 Route::middleware('auth')->prefix('admin-panel')->name('admin.')->group(function () {

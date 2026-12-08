@@ -13,8 +13,8 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::create([
-            'username' => 'admin',
-            'password' => 'admin1234',
+            'username' => 'travelink.admin1',
+            'password' => 'HaNN08mqRft0:ak//',
         ]);
     }
 }
