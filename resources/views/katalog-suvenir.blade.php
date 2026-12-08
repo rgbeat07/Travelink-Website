@@ -21,7 +21,7 @@
             </div>
 
             <div class="catalog-grid" id="souvenir-grid">
-                @foreach($souvenirs as $index => $item)
+                @foreach($souvenirs->sortByDesc('id') as $index => $item)
                     @php
                         $catName = $item->souvenirCategory->name;
                         $filterTags = Str::slug($catName);

@@ -230,7 +230,7 @@ a {
 }
 
 .table-wrap {
-    overflow-x: auto;
+    overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 10px;
     background: #fff;
@@ -239,6 +239,7 @@ a {
 .admin-table {
     width: 100%;
     border-collapse: collapse;
+    table-layout: fixed;
 }
 
 .admin-table th,
@@ -247,6 +248,10 @@ a {
     border-bottom: 1px solid var(--line);
     text-align: left;
     vertical-align: middle;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .admin-table th {

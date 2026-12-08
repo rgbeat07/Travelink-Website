@@ -21,7 +21,7 @@
 
 <div class="form-group">
     <label for="title">Nama Suvenir</label>
-    <input type="text" id="title" name="title" value="{{ old('title', $souvenir->title ?? '') }}" placeholder="Contoh: Totebag">
+    <input type="text" id="title" name="title" value="{{ old('title', $souvenir->title ?? '') }}" placeholder="Contoh: Totebag" maxlength="255">
     @error('title')
         <p class="form-error">{{ $message }}</p>
     @enderror
@@ -38,7 +38,7 @@
 
 <div class="form-group">
     <label for="description">Deskripsi</label>
-    <textarea id="description" name="description" rows="4" placeholder="Jelaskan suvenir ini secara singkat.">{{ old('description', $souvenir->description ?? '') }}</textarea>
+    <textarea id="description" name="description" rows="4" placeholder="Jelaskan suvenir ini secara singkat." maxlength="5000">{{ old('description', $souvenir->description ?? '') }}</textarea>
     @error('description')
         <p class="form-error">{{ $message }}</p>
     @enderror
@@ -46,7 +46,7 @@
 
 <div class="form-group">
     <label for="specification">Spesifikasi</label>
-    <textarea id="specification" name="specification" rows="4" placeholder="design: sablon custom&#10;warna: custom">{{ old('specification', $souvenir->specification ?? '') }}</textarea>
+    <textarea id="specification" name="specification" rows="4" placeholder="design: sablon custom&#10;warna: custom" maxlength="500">{{ old('specification', $souvenir->specification ?? '') }}</textarea>
     <p class="form-hint">Satu poin per baris, nanti tampil sebagai daftar di halaman katalog.</p>
     @error('specification')
         <p class="form-error">{{ $message }}</p>

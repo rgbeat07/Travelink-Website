@@ -42,7 +42,7 @@
                     @endphp
                     <tr>
                         <td><img src="{{ $photoSrc }}" alt="{{ $souvenir->title }}"></td>
-                        <td>{{ $souvenir->title }}</td>
+                        <td class="max-w-xs truncate">{{ $souvenir->title }}</td>
                         <td>{{ $souvenir->souvenirCategory->name }}</td>
                         <td>{{ $souvenir->moq }} Pcs</td>
                         <td>

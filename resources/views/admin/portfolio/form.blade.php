@@ -21,7 +21,7 @@
 
 <div class="form-group">
     <label for="title">Judul</label>
-    <input type="text" id="title" name="title" value="{{ old('title', $portfolio->title ?? '') }}" placeholder="Contoh: Gathering BPJS Ketenagakerjaan Blitar">
+    <input type="text" id="title" name="title" value="{{ old('title', $portfolio->title ?? '') }}" placeholder="Contoh: Gathering BPJS Ketenagakerjaan Blitar" maxlength="255">
     @error('title')
         <p class="form-error">{{ $message }}</p>
     @enderror
@@ -29,7 +29,7 @@
 
 <div class="form-group">
     <label for="location">Lokasi</label>
-    <input type="text" id="location" name="location" value="{{ old('location', $portfolio->location ?? '') }}" placeholder="Contoh: Bromo">
+    <input type="text" id="location" name="location" value="{{ old('location', $portfolio->location ?? '') }}" placeholder="Contoh: Bromo" maxlength="255">
     @error('location')
         <p class="form-error">{{ $message }}</p>
     @enderror
@@ -37,7 +37,7 @@
 
 <div class="form-group">
     <label for="video_url">Link Video</label>
-    <input type="url" id="video_url" name="video_url" value="{{ old('video_url', $portfolio->video_url ?? '') }}" placeholder="https://www.instagram.com/reel/... atau https://youtu.be/...">
+    <input type="url" id="video_url" name="video_url" value="{{ old('video_url', $portfolio->video_url ?? '') }}" placeholder="https://www.instagram.com/reel/... atau https://youtu.be/..." maxlength="255">
     <p class="form-hint">Link reels Instagram atau video YouTube.</p>
     @error('video_url')
         <p class="form-error">{{ $message }}</p>
@@ -56,7 +56,7 @@
         @endphp
         <img src="{{ $thumbnailSrc }}" alt="{{ $portfolio->title }}" class="image-preview">
     @endisset
-    <input type="file" id="thumbnail_url" name="thumbnail_url" accept="image/*">
+    <input type="file" id="thumbnail_url" name="thumbnail_url" accept="image/*" max="2048">
     <p class="form-hint">
         Format jpg, png, atau webp, maksimal 2 MB.
         @isset($portfolio)

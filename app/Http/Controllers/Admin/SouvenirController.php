@@ -48,8 +48,8 @@ class SouvenirController extends Controller
             'souvenir_category_id' => 'required|exists:souvenir_categories,id',
             'title' => 'required|string|max:255',
             'moq' => 'required|integer|min:1',
-            'description' => 'required|string',
-            'specification' => 'required|string',
+            'description' => 'required|string|max:5000',
+            'specification' => 'required|string|max:500',
             'main_photo_url' => 'required|image|max:2048',
         ], [
             'souvenir_category_id.required' => 'Pilih kategori suvenir.',
