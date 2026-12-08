@@ -26,6 +26,12 @@
                         $label = $item->portfolioCategory->name;
                         $filterTags = Str::slug($label);
 
+                        if (Str::startsWith($item->thumbnail_url, ['http', '/'])) {
+                            $thumbnailSrc = $item->thumbnail_url;
+                        } else {
+                            $thumbnailSrc = asset('storage/' . $item->thumbnail_url);
+                        }
+
                         $videoUrl = $item->video_url;
                         $videoPath = rtrim(Str::before($videoUrl, '?'), '/');
                         $videoId = Str::afterLast($videoPath, '/');
@@ -45,14 +51,14 @@
                             'title' => $item->title,
                             'label' => $label,
                             'location' => $item->location,
-                            'image' => $item->thumbnail_url,
+                            'image' => $thumbnailSrc,
                             'video_embed_url' => $videoEmbedUrl,
                             'is_reel' => $isReel,
                         ]);
                     @endphp
                     <article class="catalog-card" data-filter-tags="{{ $filterTags }}">
                         <div class="card-image">
-                            <img src="{{ $item->thumbnail_url }}" alt="{{ $item->title }}">
+                            <img src="{{ $thumbnailSrc }}" alt="{{ $item->title }}">
                             <span>{{ $label }}</span>
                             <div class="play" onclick='openPortfolioModal({{ $itemJson }})'>▶</div>
                         </div>
